@@ -29,6 +29,7 @@
 #ifndef _WIN32
 
 // SYSTEM INCLUDES
+#include "IOSExtras.h"
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_vulkan.h>
 #if defined(__APPLE__)
@@ -502,6 +503,8 @@ int main(int argc, char* argv[])
 		// the display upscales 3x, visibly blurring textures and terrain.
 		windowFlags |= SDL_WINDOW_HIGH_PIXEL_DENSITY;
 #endif
+		IOSExtras_Install();
+		SDL_SetHint(SDL_HINT_RETURN_KEY_HIDES_IME, "1");
 		TheSDL3Window = SDL_CreateWindow(
 			"Command & Conquer Generals: Zero Hour",
 			1024, 768,  // Default resolution
